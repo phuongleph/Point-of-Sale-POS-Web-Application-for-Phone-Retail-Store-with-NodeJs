@@ -1,0 +1,186 @@
+{{!-- <div class="customer-management-page">
+  <h1>Quản lý khách hàng</h1>
+  <div class="customer-list">
+    <h2>Danh sách khách hàng</h2>
+    <ul>
+      {{#each customers}}
+      <li>
+        <span class="customer-name">{{name}}</span>
+        <span class="customer-phone">{{phone}}</span>
+        <span class="customer-address">{{address}}</span>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+  <div class="customer-details">
+    <h2>Thông tin khách hàng</h2>
+    {{#if selectedCustomer}}
+      <p>Tên: {{selectedCustomer.name}}</p>
+      <p>Số điện thoại: {{selectedCustomer.phone}}</p>
+      <p>Địa chỉ: {{selectedCustomer.address}}</p>
+      <h3>Lịch sử mua hàng</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Ngày mua hàng</th>
+            <th>Tổng số tiền</th>
+            <th>Số tiền đã đưa</th>
+            <th>Số tiền trả lại</th>
+            <th>Số lượng sản phẩm</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each selectedCustomer.orders}}
+          <tr>
+            <td>{{date}}</td>
+            <td>{{totalAmount}}</td>
+            <td>{{amountPaid}}</td>
+            <td>{{changeAmount}}</td>
+            <td>{{productCount}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    {{else}}
+      <p>Vui lòng chọn một khách hàng từ danh sách</p>
+    {{/if}}
+  </div>
+</div> --}}
+
+<body>
+<div class="container-scroller">
+    <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+        <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+            <a class="navbar-brand brand-logo" href="/"><img src="images/logo.png" alt="logo" /></a>
+            <a class="navbar-brand brand-logo-mini" href="/"><img src="images/logo-mini.png" alt="logo" /></a>
+        </div>
+        <div class="navbar-menu-wrapper d-flex align-items-stretch">
+            <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                <span class="mdi mdi-menu"></span>
+            </button>
+        <div class="search-field d-none d-md-block">
+            <form class="d-flex align-items-center h-100" action="#">
+            <div class="input-group">
+                <div class="input-group-prepend bg-transparent">
+                <i class="input-group-text border-0 mdi mdi-magnify"></i>
+                </div>
+                <input type="text" class="form-control bg-transparent border-0" placeholder="Search projects">
+            </div>
+            </form>
+        </div>
+        <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item nav-profile dropdown">
+            <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="nav-profile-img">
+                <img src="/uploads/{{user.profilePicture}}" alt="image">
+                </div>
+                <div class="nav-profile-text">
+                <p class="mb-1 text-black">{{user.username}}</p>
+                </div>
+            </a>
+            <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
+                <a class="dropdown-item" href="/profile">
+                <i class="mdi mdi-face-profile me-2 text-success"></i> Profile </a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="/change-pw">
+                <i class="mdi mdi-cached me-2 text-success"></i> Change Password </a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="/logout">
+                <i class="mdi mdi-logout me-2 text-primary"></i> Log out </a>
+            </div>
+            </li>
+
+        </ul>
+        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+            <span class="mdi mdi-menu"></span>
+        </button>
+        </div>
+    </nav>
+    <!-- partial -->
+    <div class="container-fluid page-body-wrapper">
+        <!-- partial:../../partials/_sidebar.html -->
+        <nav class="sidebar sidebar-offcanvas" id="sidebar">
+        <ul class="nav">
+            <li class="nav-item nav-profile">
+            <a href="/profile" class="nav-link">
+                <div class="nav-profile-image">
+                <img src="/uploads/{{user.profilePicture}}" alt="profile">
+                </div>
+                <div class="nav-profile-text d-flex flex-column">
+                <span class="font-weight-bold mb-2">{{user.fullName}}</span>
+                <span class="text-secondary text-small">Project Manager</span>
+                </div>
+            </a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="/payment">
+                <span class="menu-title">Create New Order</span>
+                <i class="mdi mdi-home menu-icon"></i>
+            </a>
+            </li>
+            
+            <li class="nav-item">
+            <a class="nav-link" href="/customer-management">
+                <span class="menu-title">Customer Management</span>
+                <i class="mdi mdi-contacts menu-icon"></i>
+            </a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="/reports-saler">
+                <span class="menu-title">Reporting and Analytics</span>
+                <i class="mdi mdi-format-list-bulleted menu-icon"></i>
+            </a>
+            </li>
+        </ul>
+        </nav>
+        <!-- partial -->
+        <div class="main-panel">
+        <div class="content-wrapper">
+            <div class="page-header">
+            <h3 class="page-title"> Customer Management </h3>
+            </div>
+            <div class="row">
+            <div class="col-lg-12 grid-margin stretch-card">
+                <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Customers List</h4>
+                    </p>
+                    <table class="table table-hover">
+                    <thead>
+                        <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {{#each customers}}
+                        <tr>
+                            <td>{{name}}</td>
+                            <td>{{phone}}</td>
+                            <td>{{address}}</td>
+                            <td><a href="/purchase-history/{{_id}}">View Purchase History</a></td>
+                        </tr>
+                    {{/each}}
+                    </tbody>
+                    </table>
+                </div>
+                </div>
+            </div>
+            
+            
+            
+            
+            </div>
+        </div>
+        <footer class="footer">
+            <div class="container-fluid d-flex justify-content-between">
+            <span class="text-muted d-block text-center text-sm-start d-sm-inline-block">Copyright © bootstrapdash.com 2021</span>
+            <span class="float-none float-sm-end mt-1 mt-sm-0 text-end"> Free <a href="https://www.bootstrapdash.com/bootstrap-admin-template/" target="_blank">Bootstrap admin template</a> from Bootstrapdash.com</span>
+            </div>
+        </footer>
+        </div>
+    </div>
+    </div>
+</body>

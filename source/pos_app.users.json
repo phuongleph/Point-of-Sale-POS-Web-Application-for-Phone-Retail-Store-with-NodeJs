@@ -1,0 +1,13 @@
+[{
+  "_id": {
+    "$oid": "657606129864d41cb0bfb7b8"
+  },
+  "username": "admin",
+  "email": "admin@gmail.com",
+  "password": "$2b$10$mcMgNH9zWfyXAgpoTC4uhud0hl6gLUCRNGwOPQo6yReEwcWOwIf.W",
+  "fullName": "Admin",
+  "profilePicture": "default-avatar.png",
+  "isAccountLocked": false,
+  "isFirstLogin": false,
+  "__v": 0
+}]

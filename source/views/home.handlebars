@@ -1,0 +1,29 @@
+<a href="/logout">Logout</a>
+<h2>Danh sách sản phẩm</h2>
+<p {{#if flash.success}}><div class="alert alert-success">{{ flash.success }}{{/if}}</div></p>
+<p {{#if flash.error}}><div class="alert alert-danger">{{ flash.error }}{{/if}}</div></p>
+<table>
+    <thead>
+    <tr>
+        <th>Mã vạch</th>
+        <th>Tên sản phẩm</th>
+        <th>Giá bán lẻ</th>
+        <th>Danh mục</th>
+        <th>Ngày tạo</th>
+    </tr>
+    </thead>
+    <tbody>
+    {{#each products}}
+        <tr>
+        <td>{{barcode}}</td>
+        <td>{{name}}</td>
+        <td>{{importPrice}}</td>
+        <td>{{retailPrice}}</td>
+        <td>{{category}}</td>
+        <td>{{formattedCreatedAt}}</td>
+        </tr>
+    {{/each}}
+    </tbody>
+</table>
+<a href="/payment">Payment</a>
+<a href="/reports">Report</a>

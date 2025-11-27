@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Store</title>
+    <link rel="stylesheet" href="/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="container-scroller">
+    <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+        <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+            <a class="navbar-brand brand-logo" href="/"><img src="/images/logo.png" alt="logo" /></a>
+            <a class="navbar-brand brand-logo-mini" href="/"><img src="/images/logo-mini.png" alt="logo" /></a>
+        </div>
+        <div class="navbar-menu-wrapper d-flex align-items-stretch">
+            <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                <span class="mdi mdi-menu"></span>
+            </button>
+        <div class="search-field d-none d-md-block">
+            <form class="d-flex align-items-center h-100" action="#">
+            <div class="input-group">
+                <div class="input-group-prepend bg-transparent">
+                <i class="input-group-text border-0 mdi mdi-magnify"></i>
+                </div>
+                <input type="text" class="form-control bg-transparent border-0" placeholder="Search projects">
+            </div>
+            </form>
+        </div>
+        <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item nav-profile dropdown">
+            <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="nav-profile-img">
+                <img src="/uploads/{{user.profilePicture}}" alt="image">
+                </div>
+                <div class="nav-profile-text">
+                <p class="mb-1 text-black">{{user.username}}</p>
+                </div>
+            </a>
+            <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
+                <a class="dropdown-item" href="/profile-admin">
+                <i class="mdi mdi-face-profile me-2 text-success"></i> Profile </a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="/change-pw">
+                <i class="mdi mdi-cached me-2 text-success"></i> Change Password </a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="/logout">
+                <i class="mdi mdi-logout me-2 text-primary"></i> Log out </a>
+            </div>
+            </li>
+
+        </ul>
+        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+            <span class="mdi mdi-menu"></span>
+        </button>
+        </div>
+    </nav>
+    <!-- partial -->
+    <div class="container-fluid page-body-wrapper">
+        <!-- partial:../../partials/_sidebar.html -->
+        <nav class="sidebar sidebar-offcanvas" id="sidebar">
+        <ul class="nav">
+            <li class="nav-item nav-profile">
+            <a href="/profile-admin" class="nav-link">
+                <div class="nav-profile-image">
+                <img src="/uploads/{{user.profilePicture}}" alt="profile">
+                </div>
+                <div class="nav-profile-text d-flex flex-column">
+                <span class="font-weight-bold mb-2">{{user.fullName}}</span>
+                <span class="text-secondary text-small">Project Manager</span>
+                </div>
+            </a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="/reports-admin">
+                <span class="menu-title">Reporting and Analytics</span>
+                <i class="mdi mdi-format-list-bulleted menu-icon"></i>
+            </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-bs-toggle="collapse" href="#ui-basic" aria-expanded="false" aria-controls="ui-basic">
+                <span class="menu-title">Managemet</span>
+                <i class="menu-arrow"></i>
+                <i class="mdi mdi-crosshairs-gps menu-icon"></i>
+              </a>
+              <div class="collapse" id="ui-basic">
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item"> <a class="nav-link" href="/saler-management">Saler Management</a></li>
+                  <li class="nav-item"> <a class="nav-link" href="/customer-management">Customer Management</a></li>
+                  <li class="nav-item"> <a class="nav-link" href="/product-management">Product Management</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="/register">
+                <span class="menu-title">Register for employees</span>
+                <i class="mdi mdi-home menu-icon"></i>
+            </a>
+            </li>
+        </ul>
+        </nav>
+        <!-- partial -->
+        <div class="main-panel">
+        <div class="content-wrapper">
+            {{!-- <div class="row"> --}}
+            {{!-- <div class="col-lg-12 grid-margin stretch-card"> --}}
+
+                <div class="page-heading">
+                  <div class="page-title">
+                      <div class="row">
+                          <div class="col-12 col-md-6 order-md-1 order-last">
+                              <h3>Account Profile</h3>
+                              <p class="text-subtitle text-muted">A page where users can change profile information</p>
+                          </div>
+                      </div>
+                  </div>
+                  <section class="section">
+                      <div class="row">
+                          <div class="col-12 col-lg-4">
+                              <div class="card">
+                                  <div class="card-body">
+                                      <div class="d-flex justify-content-center align-items-center flex-column">
+                                          <div class="avatar avatar-2xl">
+                                              
+                                                  <img src="/uploads/{{saler.profilePicture}}" alt="Avatar" id="avatarImage">
+                                                  
+                                              
+                                          </div>
+
+                                          <h3 class="mt-3">{{saler.fullName}}</h3>
+                                          <p class="text-small">Junior Software Engineer</p>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="col-12 col-lg-8">
+                              <div class="card">
+                                  <div class="card-body">
+                                      <form method="POST">
+                                          <div class="form-group">
+                                              <label for="phone" class="form-label">Username</label>
+                                              <input type="text" name="phone" id="phone" class="form-control" placeholder="Your Phone" value="{{saler.username}}" readonly>
+                                          </div>
+                                          <div class="form-group">
+                                              <label for="name" class="form-label">Name</label>
+                                              <input type="text" name="name" id="name" class="form-control" placeholder="Your Name" value="{{saler.fullName}}" readonly>
+                                          </div>
+                                          <div class="form-group">
+                                              <label for="email" class="form-label">Email</label>
+                                              <input type="email" name="email" id="email" class="form-control" placeholder="Your Email" value="{{saler.email}}" readonly>
+                                          </div>
+                                          <div class="form-group">
+                                              <label for="email" class="form-label">Total Sales</label>
+                                              <input type="email" name="email" id="email" class="form-control" placeholder="Your Email" value="{{totalSales}}" readonly>
+                                          </div>
+                                          <div class="form-group">
+                                              <label for="email" class="form-label">Total Orders</label>
+                                              <input type="email" name="email" id="email" class="form-control" placeholder="Your Email" value="{{totalOrders}}" readonly>
+                                          </div>
+                                          <div class="form-group">
+                                              <button type="submit" class="btn btn-gradient-primary btn-icon-text" formaction="/resend-token">
+                                              <i class="mdi mdi-reload btn-icon-prepend"></i> Resend email </button>
+
+                                              <button type="submit" class="btn btn-gradient-danger btn-icon-text lock-btn" formaction="/lock-account">
+                                              <i class="mdi mdi-lock btn-icon-prepend"></i> Lock account </button>
+
+                                              <button type="submit" class="btn btn-gradient-success btn-icon-text unlock-btn" formaction="/unlock-account">
+                                              <i class="mdi mdi-lock-open btn-icon-prepend"></i> Unlock account </button>
+                                          </div>
+                                          <p {{#if flash.success}}><div class="alert alert-success">{{ flash.success }}{{/if}}</div></p>
+                                          <p {{#if flash.error}}><div class="alert alert-danger">{{ flash.error }}{{/if}}</div></p>
+                                      </form>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </section>
+              {{!-- </div> --}}
+            {{!-- </div> --}}
+            
+            
+            
+            
+            </div>
+        </div>
+        <footer class="footer">
+            <div class="container-fluid d-flex justify-content-between">
+            <span class="text-muted d-block text-center text-sm-start d-sm-inline-block">Copyright © bootstrapdash.com 2021</span>
+            <span class="float-none float-sm-end mt-1 mt-sm-0 text-end"> Free <a href="https://www.bootstrapdash.com/bootstrap-admin-template/" target="_blank">Bootstrap admin template</a> from Bootstrapdash.com</span>
+            </div>
+        </footer>
+        </div>
+    </div>
+    </div>
+
+    <script src="/js/vendor.bundle.base.js"></script>
+    <script src="/js/off-canvas.js"></script>
+    <script src="/js/hoverable-collapse.js"></script>
+    <script src="/js/misc.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const lockBtn = document.querySelector('.lock-btn');
+        const unlockBtn = document.querySelector('.unlock-btn');
+
+        const isAccountLocked = {{saler.isAccountLocked}};
+        if (isAccountLocked) {
+          lockBtn.style.display = 'none';
+          unlockBtn.style.display = 'inline-block';
+        } else {
+          unlockBtn.style.display = 'none';
+          lockBtn.style.display = 'inline-block';
+        }
+
+        lockBtn.addEventListener('click', function() {
+          lockBtn.style.display = 'none';
+          unlockBtn.style.display = 'inline-block';
+        });
+
+        unlockBtn.addEventListener('click', function() {
+          unlockBtn.style.display = 'none';
+          lockBtn.style.display = 'inline-block';
+        });
+      });
+
+
+      setTimeout(function() {
+        var successAlert = document.querySelector('.alert-success');
+        var errorAlert = document.querySelector('.alert-danger');
+        
+        if (successAlert) {
+          successAlert.style.display = 'none';
+        }
+        
+        if (errorAlert) {
+          errorAlert.style.display = 'none';
+        }
+      }, 3000);
+    </script>
+
+</body>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quản lý danh mục sản phẩm</title>
+</head>
+<body>
+    <a href="/logout">Logout</a>
+    <h1>Quản lý danh mục sản phẩm</h1>
+
+    <!-- Hiển thị danh sách sản phẩm -->
+    <h2>Danh sách sản phẩm</h2>
+    <p {{#if flash.success}}><div class="alert alert-success">{{ flash.success }}{{/if}}</div></p>
+    <p {{#if flash.error}}><div class="alert alert-danger">{{ flash.error }}{{/if}}</div></p>
+    <table>
+        <thead>
+        <tr>
+            <th>Mã vạch</th>
+            <th>Tên sản phẩm</th>
+            <th>Giá nhập khẩu</th>
+            <th>Giá bán lẻ</th>
+            <th>Danh mục</th>
+            <th>Ngày tạo</th>
+            <th></th> <!-- Cột chứa các nút chức năng -->
+        </tr>
+        </thead>
+        <tbody>
+        {{#each products}}
+            <tr>
+            <td>{{barcode}}</td>
+            <td>{{name}}</td>
+            <td>{{importPrice}}</td>
+            <td>{{retailPrice}}</td>
+            <td>{{category}}</td>
+            <td>{{formattedCreatedAt}}</td>
+            <td>
+                {{!-- {{#if isAdmin}} --}}
+                <a href="/products/delete/{{_id}}">Xóa</a>
+                <a href="/products/edit/{{_id}}">Sửa</a>
+                {{!-- <form action="/products/delete/{{_id}}" method="POST">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit">Xóa</button>
+                </form> --}}
+                {{!-- <button onclick="deleteProduct('{{id}}')">Xóa</button> --}}
+                {{!-- {{else}} --}}
+                {{!-- <button onclick="viewProduct('{{id}}')">Xem chi tiết</button> --}}
+                {{!-- {{/if}} --}}
+            </td>
+            </tr>
+        {{/each}}
+        </tbody>
+    </table>
+
+    <!-- Form thêm sản phẩm mới -->
+    {{!-- {{#if isAdmin}} --}}
+        <h2>Thêm sản phẩm mới</h2>
+        <form method="POST" action="/products">
+        <label for="barcode">Mã vạch:</label>
+        <input type="text" id="barcode" name="barcode" required><br>
+
+        <label for="name">Tên sản phẩm:</label>
+        <input type="text" id="name" name="name" required><br>
+
+        <label for="importPrice">Giá nhập khẩu:</label>
+        <input type="number" id="importPrice" name="importPrice" required><br>
+
+        <label for="retailPrice">Giá bán lẻ:</label>
+        <input type="number" id="retailPrice" name="retailPrice" required><br>
+
+        <label for="category">Danh mục:</label>
+        <input type="text" id="category" name="category" required><br>
+
+        <button type="submit">Thêm</button>
+        </form>
+    {{!-- {{/if}} --}}
+
+    <h1>Chỉnh sửa thông tin người dùng</h1>
+
+  <form action="/users/{{ userId }}" method="POST" enctype="multipart/form-data">
+    <label for="profilePicture">Ảnh đại diện:</label>
+    <input type="file" name="profilePicture" id="profilePicture" accept="image/*">
+
+    <label for="email">Email:</label>
+    <input type="email" name="email" id="email" required>
+
+    <label for="password">Mật khẩu:</label>
+    <input type="password" name="password" id="password" required>
+
+    <button type="submit">Cập nhật</button>
+  </form>
+
+    <!-- Hoverable Table rows -->
+              {{!-- <div class="card">
+                <h5 class="card-header">Hoverable rows</h5>
+                <div class="table-responsive text-nowrap">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Project</th>
+                        <th>Client</th>
+                        <th>Users</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody class="table-border-bottom-0">
+                      <tr>
+                        <td>
+                          <i class="mdi mdi-wallet-travel mdi-20px text-danger me-3"></i
+                          ><span class="fw-medium">Tours Project</span>
+                        </td>
+                        <td>Albert Cook</td>
+                        <td>user</td>
+                        <td><span class="badge rounded-pill bg-label-primary me-1">Active</span></td>
+                        <td>
+                          <div class="dropdown">
+                            <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
+                              <i class="mdi mdi-dots-vertical"></i>
+                            </button>
+                            <div class="dropdown-menu">
+                              <a class="dropdown-item" href="javascript:void(0);"
+                                ><i class="mdi mdi-pencil-outline me-1"></i> Edit</a
+                              >
+                              <a class="dropdown-item" href="javascript:void(0);"
+                                ><i class="mdi mdi-trash-can-outline me-1"></i> Delete</a
+                              >
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              </div> --}}
+              <!--/ Hoverable Table rows -->
+</body>
+</html>

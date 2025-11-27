@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thông tin người dùng</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="/css/vendor.bundle.base.css">
+</head>
+<body>
+    <div class="container-scroller">
+    <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+        <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+            <a class="navbar-brand brand-logo" href="/"><img src="/images/logo.png" alt="logo" /></a>
+            <a class="navbar-brand brand-logo-mini" href="/"><img src="/images/logo-mini.png" alt="logo" /></a>
+        </div>
+        <div class="navbar-menu-wrapper d-flex align-items-stretch">
+            <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                <span class="mdi mdi-menu"></span>
+            </button>
+        <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item nav-profile dropdown">
+            <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="nav-profile-img">
+                <img src="/uploads/{{user.profilePicture}}" alt="image">
+                </div>
+                <div class="nav-profile-text">
+                <p class="mb-1 text-black">{{user.username}}</p>
+                </div>
+            </a>
+            <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
+                <a class="dropdown-item" href="/profile">
+                <i class="mdi mdi-face-profile me-2 text-success"></i> Profile </a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="/change-pw">
+                <i class="mdi mdi-cached me-2 text-success"></i> Change Password </a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="/logout">
+                <i class="mdi mdi-logout me-2 text-primary"></i> Log out </a>
+            </div>
+            </li>
+
+        </ul>
+        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+            <span class="mdi mdi-menu"></span>
+        </button>
+        </div>
+    </nav>
+    <!-- partial -->
+    <div class="container-fluid page-body-wrapper">
+        <!-- partial:../../partials/_sidebar.html -->
+        <nav class="sidebar sidebar-offcanvas" id="sidebar">
+        <ul class="nav">
+            <li class="nav-item nav-profile">
+            <a href="/profile" class="nav-link">
+                <div class="nav-profile-image">
+                <img src="/uploads/{{user.profilePicture}}" alt="profile">
+                </div>
+                <div class="nav-profile-text d-flex flex-column">
+                <span class="font-weight-bold mb-2">{{user.fullName}}</span>
+                <span class="text-secondary text-small">Project Manager</span>
+                </div>
+            </a>
+            </li>
+            
+            <li class="nav-item">
+            <a class="nav-link" href="/payment">
+                <span class="menu-title">Create New Order</span>
+                <i class="mdi mdi-home menu-icon"></i>
+            </a>
+            </li>
+            
+            <li class="nav-item">
+            <a class="nav-link" href="/customer-management">
+                <span class="menu-title">Customer Management</span>
+                <i class="mdi mdi-contacts menu-icon"></i>
+            </a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="/reports-saler">
+                <span class="menu-title">Reporting and Analytics</span>
+                <i class="mdi mdi-format-list-bulleted menu-icon"></i>
+            </a>
+            </li>
+        </ul>
+        </nav>
+    <div class="main-panel">
+
+    {{!-- <ul>
+        {{#each users}}
+        <li>
+            <strong>Tên:</strong> {{this.name}}<br>
+            <strong>Email:</strong> {{this.email}}<br>
+            <strong>Ảnh đại diện:</strong> <img src="{{this.profilePicture}}" alt="Ảnh đại diện"><br>
+        </li>
+        {{/each}}
+    </ul> --}}
+            
+    <div class="page-heading">
+        <div class="page-title">
+            <div class="row">
+                <div class="col-12 col-md-6 order-md-1 order-last">
+                    <h3>Account Profile</h3>
+                    <p class="text-subtitle text-muted">A page where users can change profile information</p>
+                </div>
+            </div>
+        </div>
+        <section class="section">
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-center align-items-center flex-column">
+                                <div class="avatar avatar-2xl">
+                                    <form action="/users/{{ userId }}" method="POST" enctype="multipart/form-data">
+                                        <label for="profilePicture"><img src="/uploads/{{user.profilePicture}}" alt="Avatar" id="avatarImage"></label>
+                                        <input type="file" name="profilePicture" id="profilePicture" accept="image/*" style="display: none;">
+                                    {{!-- </form> --}}
+                                </div>
+
+                                <h3 class="mt-3">{{user.fullName}}</h3>
+                                <p class="text-small">Junior Software Engineer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            {{!-- <form action="#" method="get"> --}}
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">Username</label>
+                                    <input type="text" name="phone" id="phone" class="form-control" placeholder="Your Phone" value="{{user.username}}" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Name</label>
+                                    <input type="text" name="name" id="name" class="form-control" placeholder="Your Name" value="{{user.fullName}}" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" name="email" id="email" class="form-control" placeholder="Your Email" value="{{user.email}}">
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    </div>
+
+    <script>
+        const avatarImage = document.getElementById('avatarImage');
+        const profilePictureInput = document.getElementById('profilePicture');
+
+        profilePictureInput.addEventListener('change', () => {
+            const file = profilePictureInput.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                avatarImage.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+    <script src="/js/vendor.bundle.base.js"></script>
+    <script src="/js/off-canvas.js"></script>
+    <script src="/js/hoverable-collapse.js"></script>
+    <script src="/js/misc.js"></script>
+</body>
+</html>
